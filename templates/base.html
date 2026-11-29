@@ -22,7 +22,7 @@
 {% block header %}
     {% url 'explore' as explore_url %}
     {% url 'journal' as journal_url %}
-    {% url 'notifications' as notifications_url %}
+    {% url 'account:notifications' as notifications_url %}
     <a class="skip" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -129,6 +129,7 @@
     </footer>
 {% endblock %}
 
+{% block vendor_js %}{% endblock %}
 <script src="{% static 'vendor/lucide.min.js' %}"></script>
 <script src="{% static 'js/main.js' %}"></script>
 {% block extra_js %}{% endblock %}

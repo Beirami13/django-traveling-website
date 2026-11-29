@@ -9,4 +9,5 @@ urlpatterns = [
     path('<int:pk>/like', views.memory_like, name='memory_like'),
     path('<int:pk>/comment', views.memory_comment, name='memory_comment'),
     path('question/<int:question_id>/answer', views.answer_question, name='answer_question'),
+    path('memory_list', views.memory_list, name='memory_list'),
 ]

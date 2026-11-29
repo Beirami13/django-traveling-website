@@ -55,6 +55,9 @@ class UserChangeForm(forms.ModelForm):
             "phone_number",
             "full_name",
             "password",
+            "email",
+            "image",
+            "default_visibility",
             "is_active",
             "is_admin",
         ]

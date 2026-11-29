@@ -1,0 +1,120 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Memories | Safarnameh{% endblock %}
+
+{% block content %}
+
+<div class="memory-page">
+
+    <!-- Page Header -->
+    <div class="memory-header">
+        <h1>Memories</h1>
+        <p>Discover moments, stories and memories shared by others.</p>
+    </div>
+
+    <div class="memory-layout">
+
+        <!-- Main Memories -->
+        <div class="memory-main">
+
+            {% for memory in posts %}
+
+                <article class="memory-card">
+
+                    <div class="memory-card-content">
+
+                        <h2><a href="{% url 'memory_detail' memory.pk %}">{{ memory.title }}</a></h2>
+
+                        <p class="memory-story">
+                            {{ memory.story|truncatewords:30 }}
+                        </p>
+
+                        <div class="memory-meta">
+                            <span>By {{ memory.author }}</span>
+                            <span>{{ memory.created_at|date:"M d, Y" }}</span>
+                        </div>
+
+                        {% if memory.location %}
+                            <p class="memory-location">
+                                {{ memory.location }}
+                            </p>
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-memories">
+                    <h3>No memories yet</h3>
+                    <p>There are no memories to display.</p>
+                </div>
+
+            {% endfor %}
+
+
+            <!-- Pagination -->
+            {% if posts.has_other_pages %}
+
+                <div class="pagination">
+
+                    {% if posts.has_previous %}
+                        <a href="?page={{ posts.previous_page_number }}">
+                            &laquo; Previous
+                        </a>
+                    {% endif %}
+
+                    <span class="current-page">
+                        Page {{ posts.number }} of {{ posts.paginator.num_pages }}
+                    </span>
+
+                    {% if posts.has_next %}
+                        <a href="?page={{ posts.next_page_number }}">
+                            Next &raquo;
+                        </a>
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Sidebar -->
+        <aside class="memory-sidebar">
+
+            <div class="sidebar-section">
+
+                <h3>Recent Memories</h3>
+
+                {% for memory in recent_posts %}
+
+                    <div class="recent-memory">
+
+                        <h4><a href="{% url 'memory_detail' memory.pk %}">{{ memory.title }}</a></h4>
+
+                        <p>
+                            {{ memory.created_at|date:"M d, Y" }}
+                        </p>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No recent memories.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -40,7 +40,7 @@ class Memory(models.Model):
     location = models.CharField(max_length=255, blank=True)
     city = models.CharField(max_length=255, blank=True)
     country = models.CharField(max_length=255, blank=True)
-    category = models.ManyToManyField(Category, null=True, blank=True, related_name='posts')
+    category = models.ManyToManyField(Category, blank=True, related_name='posts')
     visibility = models.CharField( max_length=10,choices=Visibility.choices,default=Visibility.PRIVATE,)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -58,6 +58,11 @@ class Memory(models.Model):
     @property
     def geo_uri(self):
         return f"geo:{self.latitude},{self.longitude}?q={self.latitude},{self.longitude}"
+
+    @property
+    def cover(self):
+        imgs = [m for m in self.media.all() if m.media_type == "image"]
+        return next((m for m in imgs if m.is_cover), imgs[0] if imgs else None)
 
     def __str__(self):
         return self.title

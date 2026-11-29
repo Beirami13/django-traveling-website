@@ -1,4 +1,5 @@
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
@@ -142,3 +143,12 @@ def answer_question(request, question_id):
         Answer.objects.create(question=question, author=request.user, context=text)
 
     return redirect("memory_detail", pk=question.memory_id)
+
+
+def memory_list(request):
+    memories = Memory.objects.filter(visibility="public").order_by("-created_at")
+    page = Paginator(memories, 6).get_page(request.GET.get("page"))
+    return render(request, "blog/memory_list.html", {
+        "posts": page,
+        "recent_posts": memories[:3],
+    })

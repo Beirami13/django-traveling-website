@@ -105,7 +105,7 @@
                 {# ---------- Like / counts ---------- #}
                 <div class="actions-bar">
                     {% if request.user.is_authenticated %}
-                        <form method="post" action="" style="display:inline">
+                        <form method="post" action="{% url 'memory_like' memory.pk %}" style="display:inline">
                             {% csrf_token %}
                             <button class="like-btn" type="submit" aria-pressed="{% if user_liked %}true{% else %}false{% endif %}">
                                 <i data-lucide="heart"></i> <span>{{ like_count }}</span>
@@ -132,7 +132,7 @@
                     </div>
 
                     {% if request.user.is_authenticated %}
-                        <form class="compose" method="post" action="">
+                        <form class="compose" method="post" action="{% url 'memory_comment' memory.pk %}">
                             {% csrf_token %}
                             <div class="field" style="margin:0">
                                 <label class="sr-only" for="ct">Text</label>
